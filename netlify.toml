@@ -1,0 +1,20 @@
+[build]
+  command = "unzip -o -q PageCraft-AI-v11.zip && cd PageCraft-AI && node build.mjs"
+  publish = "PageCraft-AI/public"
+  functions = "PageCraft-AI/netlify/functions"
+[build.environment]
+  NODE_VERSION = "22"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000"
+[[headers]]
+  for = "/"
+  [headers.values]
+    X-Frame-Options = "DENY"
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
